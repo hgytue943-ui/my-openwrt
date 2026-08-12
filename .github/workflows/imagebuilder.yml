@@ -8,7 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/upload-artifact@v4
+        uses: actions/checkout@v4
+
       - name: Download and Run ImageBuilder
         run: |
           wget https://downloads.openwrt.org/releases/22.03.5/targets/lantiq/xrx200/openwrt-imagebuilder-22.03.5-lantiq-xrx200.Linux-x86_64.tar.xz
@@ -16,11 +17,10 @@ jobs:
           cd openwrt-imagebuilder-22.03.5-lantiq-xrx200.Linux-x86_64
           make image PROFILE="lantiq_easy80920-nor" PACKAGES="luci luci-theme-bootstrap nodogsplash freeradius3 freeradius3-mod-files wpad-basic-mbedtls kmod-ath9k"
           mkdir -p ../bin_output
-          cp bin/targets/lantiq/xrx200/* ../bin_output/ || true
+          cp -r bin/targets/lantiq/xrx200/* ../bin_output/ || true
 
       - name: Upload Firmware Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Lantiq-Firmware
           path: bin_output/
-
