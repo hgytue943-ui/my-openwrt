@@ -15,7 +15,7 @@ jobs:
           wget https://downloads.openwrt.org/releases/22.03.5/targets/lantiq/xrx200/openwrt-imagebuilder-22.03.5-lantiq-xrx200.Linux-x86_64.tar.xz
           tar -xJf openwrt-imagebuilder-22.03.5-lantiq-xrx200.Linux-x86_64.tar.xz
           cd openwrt-imagebuilder-22.03.5-lantiq-xrx200.Linux-x86_64
-          make image PROFILE="lantiq_easy80920-nor" PACKAGES="luci luci-theme-bootstrap nodogsplash freeradius3 freeradius3-mod-files wpad-basic-mbedtls kmod-ath9k"
+          make image PROFILE="lantiq_easy80920-nor" PACKAGES="luci luci-theme-bootstrap nodogsplash freeradius3 freeradius3-mod-files wpad-basic-mbedtls kmod-ath9k" NO_SIGN=1
           mkdir -p ../bin_output
           cp -r bin/targets/lantiq/xrx200/* ../bin_output/ || true
 
